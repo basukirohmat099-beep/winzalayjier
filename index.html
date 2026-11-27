@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Untuk Kamu 💖</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;1,400;1,600&family=Nunito:wght@400;600;700&display=swap">
+<style>
+:root{
+  --bg1:#fff1f3; --bg2:#ffd9e2; --card:#ffffffcc; --ink:#4a1630; --soft:#8a4a64;
+  --accent:#d6336c; --accent2:#ff7a9c; --line:#f3b6c7; --field:#fff;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg1:#2a0f23; --bg2:#4a1636; --card:#3a1a2fcc; --ink:#ffe8ee; --soft:#e7a9bd;
+    --accent:#ff6b94; --accent2:#ff9db6; --line:#6b2d4c; --field:#2a0f23; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg1:#2a0f23; --bg2:#4a1636; --card:#3a1a2fcc; --ink:#ffe8ee; --soft:#e7a9bd;
+  --accent:#ff6b94; --accent2:#ff9db6; --line:#6b2d4c; --field:#2a0f23; color-scheme:dark;
+}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100%;font-family:"Nunito",system-ui,sans-serif;color:var(--ink);
+  background:radial-gradient(120% 90% at 50% 0%,var(--bg2),var(--bg1) 70%) fixed;
+  display:flex;align-items:center;justify-content:center;padding:20px;overflow-x:hidden;
+}
+.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.hearts span{position:absolute;bottom:-40px;opacity:.0;animation:up linear infinite;color:var(--accent2)}
+@keyframes up{0%{transform:translateY(0) rotate(0);opacity:0}15%{opacity:.5}100%{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.hearts{display:none}.page{animation:none!important}}
+main{position:relative;z-index:1;width:100%;max-width:440px}
+.card{
+  background:var(--card);backdrop-filter:blur(8px);border:1px solid var(--line);
+  border-radius:28px;padding:34px 26px 26px;text-align:center;
+  box-shadow:0 20px 50px -20px color-mix(in srgb,var(--accent) 45%,transparent);
+}
+.page{display:none}
+.page.on{display:block;animation:in .5s ease both}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.big{font-size:56px;line-height:1;margin-bottom:10px}
+h1,h2{font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:600;margin:0 0 12px;line-height:1.2}
+h1{font-size:34px}h2{font-size:28px}
+p{font-size:17px;line-height:1.7;color:var(--soft);margin:0 0 18px}
+.line{
+  font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:19px;line-height:1.6;
+  color:var(--ink);min-height:150px;white-space:pre-line;display:flex;align-items:center;justify-content:center;margin:6px 0 18px;
+}
+.letter{text-align:left;font-size:17px;line-height:1.8;color:var(--ink);margin:0 0 20px}
+.letter p{color:var(--ink);margin:0 0 12px}
+label{display:block;text-align:left;font-weight:700;font-size:14px;margin:12px 0 6px;color:var(--soft)}
+input{
+  width:100%;font:inherit;font-size:17px;padding:14px 16px;border-radius:16px;
+  border:1.5px solid var(--line);background:var(--field);color:var(--ink);
+}
+input:focus-visible,button:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+input[readonly]{opacity:.85}
+.btn{
+  display:inline-block;width:100%;margin-top:10px;font:inherit;font-weight:700;font-size:17px;cursor:pointer;
+  padding:15px 20px;border:0;border-radius:999px;color:#fff;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  box-shadow:0 10px 24px -10px var(--accent);transition:transform .15s;
+}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--line);box-shadow:none}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:22px}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--line);transition:.3s}
+.dots i.on{background:var(--accent);width:26px;border-radius:6px}
+.note{font-size:13px;margin:14px 0 0;color:var(--soft)}
+</style>
+</head>
+<body>
+<div class="hearts" id="hearts" aria-hidden="true"></div>
+<main>
+  <div class="card">
+
+    <section class="page on" id="p1">
+      <div class="big">🌹</div>
+      <h1>Hai, kamu 💕</h1>
+      <p>Ada sesuatu yang sudah lama ingin kusampaikan. Boleh minta waktumu sebentar?</p>
+      <button class="btn" data-go="2">Boleh, lanjut</button>
+    </section>
+
+    <section class="page" id="p2">
+      <div class="big">✨</div>
+      <h2>Ada pantun untukmu</h2>
+      <div class="line" id="gombal" aria-live="polite"></div>
+      <button class="btn ghost" id="more">Pantun lainnya</button>
+      <button class="btn" data-go="3">Lanjut</button>
+    </section>
+
+    <section class="page" id="p3">
+      <div class="big">💌</div>
+      <h2>Yang ingin kukatakan</h2>
+      <div class="letter">
+        <p>Sejak kenal kamu, hari-hariku terasa lebih ringan. Senyummu jadi hal pertama yang kucari, dan suaramu jadi yang paling kutunggu.</p>
+        <p>Aku bukan yang paling sempurna, tapi aku tulus. Aku ingin ada di sampingmu, saat kamu senang maupun lelah.</p>
+        <p>Jadi, <b>maukah kamu jadi pacarku?</b></p>
+      </div>
+      <button class="btn" data-go="4">Aku sudah baca</button>
+    </section>
+
+    <section class="page" id="p4">
+      <div class="big">💖</div>
+      <h2>Jawabanmu?</h2>
+      <p>Tinggal tekan tombol di bawah, lalu kirim sendiri lewat WhatsApp.</p>
+      <label for="msg">Pesanmu</label>
+      <input id="msg" type="text" value="Mau kok 💖" maxlength="200">
+      <button class="btn" id="send">Kirim lewat WhatsApp</button>
+      <p class="note">WhatsApp akan terbuka dengan pesan yang sudah terisi. Kamu yang menekan kirim.</p>
+    </section>
+
+    <div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i></div>
+  </div>
+</main>
+
+<script>
+(function(){
+  var lines=[
+    "Jalan-jalan ke kota Medan,\nJangan lupa membeli duku.\nHatiku pelan-pelan tertawan,\nOleh senyummu yang bikin rindu.",
+    "Buah mangga dimakan pagi,\nRasanya manis tiada tara.\nSetiap hari kupikir lagi,\nKamu yang paling istimewa.",
+    "Kupu-kupu terbang ke taman,\nHinggap sebentar di bunga melati.\nSenyummu bikin hatiku nyaman,\nIngin selamanya kujaga hati.",
+    "Kalau ada sumur di ladang,\nBoleh kita menumpang mandi.\nKalau ada umur yang panjang,\nBoleh kita berjumpa lagi."
+  ];
+  var i=0,cur=1;
+  var pages=document.querySelectorAll(".page"),dots=document.querySelectorAll("#dots i");
+  var g=document.getElementById("gombal");
+  g.textContent=lines[0];
+
+  function go(n){
+    cur=n;
+    pages.forEach(function(p,k){p.classList.toggle("on",k===n-1)});
+    dots.forEach(function(d,k){d.classList.toggle("on",k===n-1)});
+    window.scrollTo(0,0);
+  }
+  document.querySelectorAll("[data-go]").forEach(function(b){
+    b.addEventListener("click",function(){
+      go(+b.getAttribute("data-go"));
+    });
+  });
+  document.getElementById("more").addEventListener("click",function(){
+    i=(i+1)%lines.length;g.textContent=lines[i];
+  });
+  document.getElementById("send").addEventListener("click",function(){
+    var num="6283181685658";
+    var msg=document.getElementById("msg").value.trim()||"Mau kok 💖";
+    window.open("https://wa.me/"+num+"?text="+encodeURIComponent(msg),"_blank","noopener");
+  });
+
+  var h=document.getElementById("hearts"),em=["💗","💖","💕","🌸"];
+  for(var k=0;k<12;k++){
+    var s=document.createElement("span");
+    s.textContent=em[k%em.length];
+    s.style.left=(Math.random()*95)+"%";
+    s.style.fontSize=(14+Math.random()*18)+"px";
+    s.style.animationDuration=(9+Math.random()*9)+"s";
+    s.style.animationDelay=(Math.random()*10)+"s";
+    h.appendChild(s);
+  }
+})();
+</script>
+</body>
+</html>
